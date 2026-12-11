@@ -1,0 +1,770 @@
+# ============================================================
+# Mihomo 完整配置 · 双仓库规则整合版
+# 生成日期：2026-12-11
+# 骨架：PuthsenTaylor/Mihomo-RuleSets 配套覆写脚本 MihomoOverride.js v1.3.44
+#       （DNS/嗅探/14 策略组/37 规则集/72 条规则骨架）
+# 增量：HenryChiao/MIHOMO_YAMLS 全量 88 份配置多源交叉比对产出
+#       Extra_Reject / Extra_Proxy / Extra_Direct 三个规则集
+# 自动更新：全部 rule-providers interval=86400，内核每日自动拉取；
+#           Extra_* 由 GitHub Actions 每日 09:00(CST) 重新合并生成
+# 使用方法：
+#   1. 把 proxy-providers.sub.url 改成你的机场订阅链接（唯一必须修改处）
+#   2. 作为配置文件导入 Clash Verge / mihomo 内核使用
+#   3. 策略组 Select 选好节点后，各服务组默认跟随 Select，可单独改
+# 注意：find-process-mode=strict 为 _Process 进程规则所需，勿改 off
+# ============================================================
+mixed-port: 7897
+allow-lan: false
+bind-address: '*'
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+keep-alive-interval: 15
+keep-alive-idle: 15
+disable-keep-alive: false
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
+external-controller: 127.0.0.1:9090
+geox-url:
+  geosite: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/geosite.dat
+  geoip: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/geoip.dat
+  asn: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/release/GeoLite2-ASN.mmdb
+profile:
+  store-selected: true
+  store-fake-ip: true
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.0/16
+  respect-rules: true
+  use-hosts: true
+  use-system-hosts: false
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  proxy-server-nameserver:
+  - https://dns.alidns.com/dns-query
+  - https://doh.pub/dns-query
+  direct-nameserver:
+  - https://dns.alidns.com/dns-query#DIRECT
+  - https://doh.pub/dns-query#DIRECT
+  direct-nameserver-follow-policy: true
+  nameserver:
+  - https://dns.google/dns-query#Select
+  - https://cloudflare-dns.com/dns-query#Select
+  nameserver-policy:
+    geosite:private:
+    - system
+    +.ntp.org:
+    - https://dns.alidns.com/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
+    geosite:cn:
+    - https://dns.alidns.com/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
+    geosite:geolocation-cn:
+    - https://dns.alidns.com/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
+    geosite:geolocation-!cn:
+    - https://dns.google/dns-query#Select
+    - https://cloudflare-dns.com/dns-query#Select
+  fake-ip-filter:
+  - localhost
+  - +.local
+  - +.lan
+  - +.home.arpa
+  - +.localdomain
+  - +.internal
+  - +.intranet
+  - geosite:private
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  - +.time.apple.com
+  - time-ios.apple.com
+  - time.windows.com
+  - +.ntp.org
+  - ntp.*.com
+  - time.*.com
+  - stun.l.google.com
+  - stun1.l.google.com
+  - stun2.l.google.com
+  - stun3.l.google.com
+  - stun4.l.google.com
+  - stun.cloudflare.com
+  - +.webrtc.org
+  - +.stun.*.*
+  - +.stun.*.*.*
+  - +.stun.*.*.*.*
+  - +.stun.*.*.*.*.*
+  - +.stun.twilio.com
+  - +.stun.playstation.net
+  - +.push.apple.com
+  - +.push-apple.com.akadns.net
+  - captive.apple.com
+  - +.srv.nintendo.net
+  - xbox.*.microsoft.com
+  - +.xboxlive.com
+  - +.mtalk.google.com
+  - localhost.ptlogin2.qq.com
+sniffer:
+  enable: true
+  parse-pure-ip: false
+  force-dns-mapping: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+      - 443
+      - 8443
+      override-destination: true
+    QUIC:
+      ports:
+      - 443
+      - 8443
+      override-destination: true
+  skip-domain:
+  - localhost
+  - +.local
+  - +.lan
+  - +.home.arpa
+  - +.localdomain
+  - +.internal
+  - +.intranet
+  - +.msftconnecttest.com
+  - +.msftncsi.com
+  - +.time.apple.com
+  - time-ios.apple.com
+  - time.windows.com
+  - +.ntp.org
+  - ntp.*.com
+  - time.*.com
+  - stun.l.google.com
+  - stun1.l.google.com
+  - stun2.l.google.com
+  - stun3.l.google.com
+  - stun4.l.google.com
+  - stun.cloudflare.com
+  - +.webrtc.org
+  - +.push.apple.com
+  - +.push-apple.com.akadns.net
+  - captive.apple.com
+  - +.connectivitycheck.gstatic.com
+  - stun.*.*
+  - stun.*.*.*
+  - +.stun.twilio.com
+  - +.stun.playstation.net
+  - +.srv.nintendo.net
+  - xbox.*.microsoft.com
+  - +.xboxlive.com
+  - +.mtalk.google.com
+  - localhost.ptlogin2.qq.com
+  skip-dst-address:
+  - 0.0.0.0/8
+  - 10.0.0.0/8
+  - 100.64.0.0/10
+  - 127.0.0.0/8
+  - 169.254.0.0/16
+  - 172.16.0.0/12
+  - 192.0.0.0/24
+  - 192.0.2.0/24
+  - 192.168.0.0/16
+  - 192.88.99.0/24
+  - 198.18.0.0/15
+  - 198.51.100.0/24
+  - 203.0.113.0/24
+  - 224.0.0.0/4
+  - 240.0.0.0/4
+  - 255.255.255.255/32
+  - ::/127
+  - fc00::/7
+  - fe80::/10
+  - ff00::/8
+proxy-providers:
+  sub:
+    type: http
+    url: 在此填入你的订阅链接
+    interval: 86400
+    path: ./proxy_providers/sub.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+proxy-groups:
+- name: Select
+  type: select
+  proxies:
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+- name: Google
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google.png
+- name: Apple
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple_2.png
+- name: Netflix
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netflix_Letter.png
+- name: Disney
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Disney+.png
+- name: Emby
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
+- name: TikTok
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/TikTok_2.png
+- name: Spotify
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+- name: Telegram
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+- name: Meta
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/meta.png
+- name: Twitter
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/X.png
+- name: Github
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/github-light.png
+- name: AI
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+  icon: https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main/png/anthropic-light.png
+- name: Extra
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+- name: Match
+  type: select
+  proxies:
+  - Select
+  - DIRECT
+  - REJECT
+  use:
+  - sub
+rule-providers:
+  LAN_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/LAN/LAN_Domain.yaml
+    path: ./ruleset/lan_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  LAN_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/LAN/LAN_IP.yaml
+    path: ./ruleset/lan_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Google_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Google/Google_Process.yaml
+    path: ./ruleset/google_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Google_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Google/Google_Domain.yaml
+    path: ./ruleset/google_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Google_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Google/Google_IP.yaml
+    path: ./ruleset/google_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Apple_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Apple/Apple_Process.yaml
+    path: ./ruleset/apple_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Apple_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Apple/Apple_Domain.yaml
+    path: ./ruleset/apple_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Apple_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Apple/Apple_IP.yaml
+    path: ./ruleset/apple_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Netflix_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Netflix/Netflix_Process.yaml
+    path: ./ruleset/netflix_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Netflix_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Netflix/Netflix_Domain.yaml
+    path: ./ruleset/netflix_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Netflix_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Netflix/Netflix_IP.yaml
+    path: ./ruleset/netflix_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Disney_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Disney/Disney_Process.yaml
+    path: ./ruleset/disney_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Disney_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Disney/Disney_Domain.yaml
+    path: ./ruleset/disney_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Emby_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Emby/Emby_Process.yaml
+    path: ./ruleset/emby_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Emby_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Emby/Emby_Domain.yaml
+    path: ./ruleset/emby_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  TikTok_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/TikTok/TikTok_Process.yaml
+    path: ./ruleset/tiktok_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  TikTok_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/TikTok/TikTok_Domain.yaml
+    path: ./ruleset/tiktok_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Spotify_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Spotify/Spotify_Process.yaml
+    path: ./ruleset/spotify_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Spotify_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Spotify/Spotify_Domain.yaml
+    path: ./ruleset/spotify_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Spotify_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Spotify/Spotify_IP.yaml
+    path: ./ruleset/spotify_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Telegram_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Telegram/Telegram_Process.yaml
+    path: ./ruleset/telegram_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Telegram_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Telegram/Telegram_Domain.yaml
+    path: ./ruleset/telegram_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Telegram_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Telegram/Telegram_IP.yaml
+    path: ./ruleset/telegram_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Meta_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Meta/Meta_Process.yaml
+    path: ./ruleset/meta_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Meta_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Meta/Meta_Domain.yaml
+    path: ./ruleset/meta_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Meta_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Meta/Meta_IP.yaml
+    path: ./ruleset/meta_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Twitter_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Twitter/Twitter_Process.yaml
+    path: ./ruleset/twitter_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Twitter_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Twitter/Twitter_Domain.yaml
+    path: ./ruleset/twitter_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Twitter_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Twitter/Twitter_IP.yaml
+    path: ./ruleset/twitter_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Github_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Github/Github_Process.yaml
+    path: ./ruleset/github_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Github_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Github/Github_Domain.yaml
+    path: ./ruleset/github_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  AI_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/AI/AI_Process.yaml
+    path: ./ruleset/ai_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  AI_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/AI/AI_Domain.yaml
+    path: ./ruleset/ai_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  AI_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/AI/AI_IP.yaml
+    path: ./ruleset/ai_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Domestic-Direct_Process:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Domestic-Direct/Domestic-Direct_Process.yaml
+    path: ./ruleset/domestic_direct_process.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Domestic-Direct_Domain:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Domestic-Direct/Domestic-Direct_Domain.yaml
+    path: ./ruleset/domestic_direct_domain.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Domestic-Direct_IP:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Domestic-Direct/Domestic-Direct_IP.yaml
+    path: ./ruleset/domestic_direct_ip.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Extra_Reject:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/ShiLeiken/mihomo-rulemerge/main/merged/Extra_Reject.yaml
+    path: ./ruleset/extra_reject.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Extra_Proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/ShiLeiken/mihomo-rulemerge/main/merged/Extra_Proxy.yaml
+    path: ./ruleset/extra_proxy.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+  Extra_Direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/ShiLeiken/mihomo-rulemerge/main/merged/Extra_Direct.yaml
+    path: ./ruleset/extra_direct.yaml
+    interval: 86400
+    size-limit: 0
+    proxy: Github
+rules:
+- RULE-SET,LAN_Domain,DIRECT
+- RULE-SET,LAN_IP,DIRECT
+- GEOSITE,private,DIRECT
+- GEOIP,private,DIRECT,no-resolve
+- AND,((NETWORK,UDP),(DST-PORT,123)),DIRECT
+- GEOSITE,category-ntp,DIRECT
+- RULE-SET,Extra_Reject,REJECT
+- RULE-SET,Spotify_Process,Spotify
+- RULE-SET,Spotify_Domain,Spotify
+- RULE-SET,Spotify_IP,Spotify
+- GEOSITE,spotify,Spotify
+- RULE-SET,Google_Process,Google
+- RULE-SET,Google_Domain,Google
+- RULE-SET,Google_IP,Google
+- GEOSITE,google,Google
+- GEOIP,google,Google,no-resolve
+- RULE-SET,Apple_Process,Apple
+- RULE-SET,Apple_Domain,Apple
+- RULE-SET,Apple_IP,Apple
+- GEOSITE,apple,Apple
+- RULE-SET,Netflix_Process,Netflix
+- RULE-SET,Netflix_Domain,Netflix
+- RULE-SET,Netflix_IP,Netflix
+- GEOSITE,netflix,Netflix
+- GEOIP,netflix,Netflix,no-resolve
+- RULE-SET,Disney_Process,Disney
+- RULE-SET,Disney_Domain,Disney
+- GEOSITE,disney,Disney
+- RULE-SET,Emby_Process,Emby
+- RULE-SET,Emby_Domain,Emby
+- RULE-SET,TikTok_Process,TikTok
+- RULE-SET,TikTok_Domain,TikTok
+- IP-ASN,396986,TikTok,no-resolve
+- IP-ASN,11983,TikTok,no-resolve
+- IP-ASN,138699,TikTok,no-resolve
+- IP-ASN,150436,TikTok,no-resolve
+- GEOSITE,tiktok,TikTok
+- RULE-SET,Telegram_Process,Telegram
+- RULE-SET,Telegram_Domain,Telegram
+- RULE-SET,Telegram_IP,Telegram
+- IP-ASN,44907,Telegram,no-resolve
+- IP-ASN,59930,Telegram,no-resolve
+- IP-ASN,62014,Telegram,no-resolve
+- IP-ASN,62041,Telegram,no-resolve
+- IP-ASN,211157,Telegram,no-resolve
+- GEOSITE,telegram,Telegram
+- GEOIP,telegram,Telegram,no-resolve
+- RULE-SET,Meta_Process,Meta
+- RULE-SET,Meta_Domain,Meta
+- RULE-SET,Meta_IP,Meta
+- IP-ASN,32934,Meta,no-resolve
+- GEOSITE,meta,Meta
+- GEOIP,facebook,Meta,no-resolve
+- RULE-SET,Twitter_Process,Twitter
+- RULE-SET,Twitter_Domain,Twitter
+- RULE-SET,Twitter_IP,Twitter
+- GEOSITE,twitter,Twitter
+- GEOSITE,xai,Twitter
+- GEOIP,twitter,Twitter,no-resolve
+- RULE-SET,AI_Process,AI
+- RULE-SET,AI_Domain,AI
+- RULE-SET,AI_IP,AI
+- RULE-SET,Extra_Proxy,Extra
+- RULE-SET,Domestic-Direct_Process,DIRECT
+- RULE-SET,Domestic-Direct_Domain,DIRECT
+- RULE-SET,Domestic-Direct_IP,DIRECT
+- RULE-SET,Extra_Direct,DIRECT
+- IP-ASN,132203,DIRECT,no-resolve
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT,no-resolve
+- RULE-SET,Github_Process,Github
+- RULE-SET,Github_Domain,Github
+- GEOSITE,github,Github
+- GEOSITE,category-ai-!cn,AI
+- MATCH,Match
