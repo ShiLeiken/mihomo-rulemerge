@@ -1,0 +1,4 @@
+# 自动合并生成 · 日期 2026-12-11 · 共 1 条
+# 内容：基准集之外、方向确认为直连的新增规则（来源：HenryChiao/MIHOMO_YAMLS 全量配置多源交叉比对，去重与遮蔽基准：PuthsenTaylor/Mihomo-RuleSets）
+payload:
+  - DOMAIN-SUFFIX,download.nvidia.com
