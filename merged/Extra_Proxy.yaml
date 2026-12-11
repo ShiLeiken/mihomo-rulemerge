@@ -1,6 +1,8 @@
 payload:
 - 'DOMAIN,browser-intake-us5-datadoghq.com'
 - 'DOMAIN,cdn.usefathom.com'
+- 'DOMAIN-SUFFIX,intercom.io'
+- 'DOMAIN-SUFFIX,intercomcdn.com'
 - 'DOMAIN-SUFFIX,onedrive.live.com'
 - 'DOMAIN-SUFFIX,1drv.com'
 - 'DOMAIN-SUFFIX,ai.microsoft.com'
@@ -25,8 +27,6 @@ payload:
 - 'DOMAIN-SUFFIX,hark.com'
 - 'DOMAIN-SUFFIX,heroku.com'
 - 'DOMAIN-SUFFIX,identrust.com'
-- 'DOMAIN-SUFFIX,intercom.io'
-- 'DOMAIN-SUFFIX,intercomcdn.com'
 - 'DOMAIN-SUFFIX,jsdelivr.net'
 - 'DOMAIN-SUFFIX,lingq.com'
 - 'DOMAIN-SUFFIX,linux-mirrors.fnal.gov'

@@ -1,9 +1,9 @@
 # 规则整合报告
 
 - 运行日期：2026-12-11
-- 来源一 HenryChiao/MIHOMO_YAMLS · General_Config：解析 88 份配置（其中 4 份 YAML 有瑕疵、走文本兜底提取），提取内联规则 518 条，覆盖作者 19 位；另有外部 RULE-SET 引用 3236 条（不展开）
+- 来源一 HenryChiao/MIHOMO_YAMLS · General_Config：解析 88 份配置（其中 5 份 YAML 有瑕疵、走文本兜底提取），提取内联规则 711 条，覆盖作者 19 位；另有外部 RULE-SET 引用 3771 条（不展开）
 - 来源二 PuthsenTaylor/Mihomo-RuleSets：52 份 classical 规则集，作为归属/方向基准与去重基准（其规则由内核 interval 每日自动拉取）
-- 下载任务 0 个，失败 0 个
+- 下载任务 140 个，失败 0 个
 
 ## 过闸结果（MAINTENANCE.md 可自动化子集）
 
@@ -11,40 +11,40 @@
 |---|---|
 | 防回潮不收 | 0 |
 | 代理软件禁收 | 3 |
-| 误杀闸 | 20 |
+| 误杀闸 | 22 |
 | 类型/格式 | 0 |
-| 基准集已覆盖 | 159 |
-| 自身冗余遮蔽 | 4 |
-| 单源待复核 | 149 |
+| 基准集已覆盖 | 253 |
+| 自身冗余遮蔽 | 7 |
+| 单源待复核 | 167 |
 | 方向冲突 | 2 |
 | 方向无法判定 | 1 |
 
 ## 最终产出
 
 - Extra_Reject.yaml：0 条（REJECT）
-- Extra_Proxy.yaml：3 条（代理侧）
+- Extra_Proxy.yaml：5 条（代理侧）
 - Extra_Direct.yaml：1 条（直连侧）
-- Observe.csv 观察清单：175 条（单源/冲突/误杀风险/防回潮，逐条带原因）
+- Observe.csv 观察清单：195 条（单源/冲突/误杀风险/防回潮，逐条带原因）
 
 ## 提取规则数 TOP 作者
 
 | 作者 | 提取规则数 |
 |---|---|
-| From_clash_by_hako | 118 |
+| From_clash_by_hako | 295 |
 | XVSVTSAMA | 103 |
 | Sgraqwq | 99 |
-| Accademia | 62 |
+| Accademia | 72 |
 | Pililink | 30 |
 | loneshu7 | 25 |
 | Mitchell | 23 |
+| AIsouler | 12 |
 | wanswu | 10 |
 | zuluion | 8 |
 | HenryChiao | 7 |
-| AIsouler | 6 |
 | Lanlan13-14 | 6 |
 | liuran001 | 5 |
-| Ayanami0-configs | 4 |
 | lvbibir | 4 |
+| Ayanami0-configs | 4 |
 
 ## MAINTENANCE.md 方法落实对照
 
