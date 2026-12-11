@@ -1,0 +1,206 @@
+# 观察清单复核裁定报告
+
+裁定日期：2026-12-11（按 MAINTENANCE.md 归属实证口径逐条终审）
+
+## 裁定汇总
+
+- 裁定收录：107 条
+  - Extra_Proxy：+78 条（现共 81 条）
+  - Extra_Direct：+23 条（现共 24 条）
+  - Extra_Reject：+6 条（现共 6 条）
+- 终审维持不收：69 条（防回潮登记于 rulings.yaml）
+- 观察清单剩余未裁定条目：0 条（每日合并新出现的单源候选）
+
+## 裁定口径
+
+- 归属实证定方向：国内厂商直连、海外服务代理、广告追踪拦截
+- 相似名/拼音不单独作证据；拿不准不收（宁可漏不可误杀）
+- GEOSITE,GEOIP 兜底可直连的 .cn/微软国内面不再收（收之无益）
+- 代理软件/面板/机场/反代周边禁收；平台整段、TLD、宽关键词维持不收
+- 破例收录理由逐条登记在 rulings.yaml 注释中
+
+## 逐条裁定
+
+### Extra_Proxy（收录）
+- `DOMAIN-SUFFIX,1drv.com`
+- `DOMAIN-SUFFIX,ai.microsoft.com`
+- `DOMAIN-SUFFIX,designer.microsoft.com`
+- `DOMAIN-SUFFIX,3gppnetwork.org`
+- `DOMAIN-SUFFIX,atlassian.com`
+- `DOMAIN-SUFFIX,auth0.com`
+- `DOMAIN-SUFFIX,bitbucket.org`
+- `DOMAIN,browserleaks.com`
+- `DOMAIN,cdn.growthbook.io`
+- `DOMAIN-SUFFIX,crunchyroll.com`
+- `DOMAIN,d3r7nsslvs6aaf.cloudfront.net`
+- `DOMAIN-SUFFIX,digitalocean.com`
+- `DOMAIN,dns.cloudflare.com`
+- `DOMAIN-SUFFIX,discoveryplus.com`
+- `DOMAIN-SUFFIX,edclub.com`
+- `DOMAIN-SUFFIX,typingclub.com`
+- `DOMAIN-SUFFIX,fedoraproject.org`
+- `DOMAIN-SUFFIX,figma.com`
+- `DOMAIN-SUFFIX,fly.io`
+- `DOMAIN,formulae.brew.sh`
+- `DOMAIN-SUFFIX,hark.com`
+- `DOMAIN-SUFFIX,heroku.com`
+- `DOMAIN-SUFFIX,identrust.com`
+- `DOMAIN-SUFFIX,intercom.io`
+- `DOMAIN-SUFFIX,intercomcdn.com`
+- `DOMAIN-SUFFIX,jsdelivr.net`
+- `DOMAIN-SUFFIX,lingq.com`
+- `DOMAIN-SUFFIX,linux-mirrors.fnal.gov`
+- `DOMAIN-SUFFIX,maven.apache.org`
+- `DOMAIN-SUFFIX,mytv.com.hk`
+- `DOMAIN-SUFFIX,mytvsuper.com`
+- `DOMAIN-SUFFIX,netlify.com`
+- `DOMAIN-SUFFIX,notion.so`
+- `DOMAIN-SUFFIX,paramountplus.com`
+- `DOMAIN-SUFFIX,peacocktv.com`
+- `DOMAIN-SUFFIX,postman.com`
+- `DOMAIN-SUFFIX,render.com`
+- `DOMAIN-SUFFIX,runpod.io`
+- `DOMAIN-SUFFIX,sentry.io`
+- `DOMAIN-SUFFIX,snapchat.com`
+- `DOMAIN-SUFFIX,statsigapi.net`
+- `DOMAIN-SUFFIX,steamserver.net`
+- `DOMAIN-SUFFIX,tabbyml.com`
+- `DOMAIN-SUFFIX,vercel.com`
+- `DOMAIN-SUFFIX,vultr.com`
+- `DOMAIN-SUFFIX,youglish.com`
+- `DOMAIN-KEYWORD,datadog`
+- `DOMAIN-KEYWORD,sci-hub`
+- `PROCESS-NAME,app.phantom`
+- `PROCESS-NAME,io.metamask`
+- `PROCESS-NAME,com.wallet.crypto.trustapp`
+- `PROCESS-NAME,com.ton_keeper`
+- `PROCESS-NAME,io.safepal.wallet`
+- `PROCESS-NAME,vip.mytokenpocket`
+- `PROCESS-NAME,im.token.app`
+- `PROCESS-NAME,exodusmovement.exodus`
+- `PROCESS-NAME,io.gramwallet.app`
+- `PROCESS-NAME,org.toshi`
+- `PROCESS-NAME,com.coinbase.android`
+- `PROCESS-NAME,com.kraken.invest.app`
+- `PROCESS-NAME,com.kubi.kucoin`
+- `PROCESS-NAME,com.mexcpro.client`
+- `PROCESS-NAME,com.bitget.exchange`
+- `PROCESS-NAME,com.bitkeep.wallet`
+- `PROCESS-NAME,pro.huobi`
+- `PROCESS-NAME,com.paypal.android.p2pmobile`
+- `PROCESS-NAME,com.facebook.aura`
+- `PROCESS-NAME,net.thunderbird.android`
+- `PROCESS-NAME,bf6.exe`
+- `PROCESS-NAME,com.feifeiduck.capyplayer`
+- `PROCESS-NAME,com.hamhub.app`
+- `PROCESS-NAME,com.hush.yamby`
+- `PROCESS-NAME,com.mountains.hills`
+- `PROCESS-NAME,hillslite.exe`
+- `PROCESS-NAME,hillsplayer.exe`
+- `PROCESS-NAME,com.railux.mobile`
+- `PROCESS-NAME,com.yumilo.player`
+- `PROCESS-NAME,com.hark.android`
+
+### Extra_Direct（收录）
+- `DOMAIN,bsub.douyincdns.com`
+- `DOMAIN-SUFFIX,appinn.com`
+- `DOMAIN-SUFFIX,baomitu.com`
+- `DOMAIN-SUFFIX,bootcss.com`
+- `DOMAIN-SUFFIX,bytedscript.com`
+- `DOMAIN-SUFFIX,chiphell.com`
+- `DOMAIN-SUFFIX,halo.run`
+- `DOMAIN-SUFFIX,immersivetranslate.com`
+- `DOMAIN-SUFFIX,jpush.cn`
+- `DOMAIN-SUFFIX,jpush.io`
+- `DOMAIN-SUFFIX,lancache.steamcontent.com`
+- `DOMAIN-SUFFIX,staticfile.org`
+- `DOMAIN-SUFFIX,upaiyun.com`
+- `DOMAIN-SUFFIX,hk.tv.global.mi.com`
+- `IP-CIDR,223.5.5.5/32`
+- `IP-CIDR,223.6.6.6/32`
+- `PROCESS-NAME,thunder.exe`
+- `PROCESS-NAME,qbittorrent.exe`
+- `PROCESS-NAME,utorrent.exe`
+- `PROCESS-NAME,bitcomet.exe`
+- `PROCESS-NAME,transmission-qt.exe`
+- `PROCESS-NAME,aria2c.exe`
+- `PROCESS-NAME,com.bybit.app`
+
+### Extra_Reject（收录）
+- `DOMAIN,abyss.cyapi.cn`
+- `DOMAIN,ad.cyapi.cn`
+- `DOMAIN,gather.colorfulclouds.net`
+- `DOMAIN,t-ring-fdv2.msedge.net`
+- `DOMAIN,app.adjust.com`
+- `DOMAIN,app.appsflyer.com`
+
+### 维持不收（终审关闭）
+- `DOMAIN,clash.razord.top`
+- `DOMAIN-SUFFIX,tailscale.com`
+- `DOMAIN-SUFFIX,tailscale.io`
+- `DOMAIN,yacd.haishan.me`
+- `PROCESS-NAME,tor.exe`
+- `DOMAIN-KEYWORD,apple.com.edgekey.net`
+- `DOMAIN-KEYWORD,chatgpt`
+- `DOMAIN-KEYWORD,copilot`
+- `DOMAIN-KEYWORD,google`
+- `DOMAIN-KEYWORD,openai`
+- `DOMAIN-KEYWORD,tiktok`
+- `DOMAIN-KEYWORD,tiktokcdn`
+- `DOMAIN-KEYWORD,tiktokv`
+- `DOMAIN-SUFFIX,edgekey.net`
+- `DOMAIN-SUFFIX,netlify.app`
+- `DOMAIN-SUFFIX,pages.dev`
+- `DOMAIN-SUFFIX,vercel.app`
+- `DOMAIN-SUFFIX,workers.dev`
+- `DOMAIN-SUFFIX,cn`
+- `DOMAIN-SUFFIX,edu`
+- `DOMAIN-SUFFIX,gov`
+- `DOMAIN-SUFFIX,local`
+- `DOMAIN-SUFFIX,mil`
+- `DOMAIN-SUFFIX,smtp`
+- `DOMAIN-SUFFIX,us`
+- `DOMAIN-KEYWORD,aria2`
+- `DOMAIN-KEYWORD,ikuuu`
+- `DOMAIN-KEYWORD,sift`
+- `DOMAIN-KEYWORD,speedtest`
+- `DOMAIN-KEYWORD,typingclub`
+- `DOMAIN-KEYWORD,hk.tv.global.mi.com`
+- `DOMAIN-SUFFIX,ac.cn`
+- `DOMAIN,fsend.cn`
+- `DOMAIN-SUFFIX,live.cn`
+- `DOMAIN-SUFFIX,microsoft.cn`
+- `DOMAIN-SUFFIX,xdf.cn`
+- `DOMAIN-SUFFIX,mp.microsoft.com`
+- `DOMAIN-SUFFIX,storeedge.microsoft.com`
+- `DOMAIN,easytomessage.com`
+- `DOMAIN,gfwsb.yiku.xyz`
+- `DOMAIN,lumina.lumina00001.com`
+- `DOMAIN,node.hatch.one`
+- `DOMAIN-SUFFIX,air-outer.com`
+- `DOMAIN-SUFFIX,hybgzs.com`
+- `DOMAIN-SUFFIX,julebu.co`
+- `DOMAIN-SUFFIX,linux.do`
+- `DOMAIN-SUFFIX,school-wx.qshnhealth.com`
+- `DOMAIN-SUFFIX,synergypeak.org`
+- `DOMAIN-SUFFIX,xindazhilian.com`
+- `DOMAIN-SUFFIX,zzzcoding.org`
+- `DOMAIN-SUFFIX,youpin898.com`
+- `DOMAIN-SUFFIX,youpinimg.com`
+- `DOMAIN-SUFFIX,pickle.com`
+- `DOMAIN-SUFFIX,wabi.ai`
+- `DOMAIN-SUFFIX,ctaiot.com`
+- `DOMAIN-SUFFIX,2022822.xyz`
+- `DOMAIN-SUFFIX,404-found.uk`
+- `DOMAIN,stream-1.jiedaibao.gs`
+- `PROCESS-NAME,co.mona.android`
+- `PROCESS-NAME,ai.wabi.android.app`
+- `PROCESS-NAME,com.pickle.client`
+- `DOMAIN,gh-proxy.com`
+- `DOMAIN,sub.rinkitotokiku.online`
+- `IP-CIDR,154.219.102.206/32`
+- `IP-CIDR,43.133.196.53/32`
+- `IP-CIDR,160.79.104.0/21`
+- `IP-CIDR,178.175.128.0/21`
+- `IP-CIDR6,2607:6bc0::/48`
+- `PROCESS-NAME,svchost.exe`

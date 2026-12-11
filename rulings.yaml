@@ -1,0 +1,208 @@
+# ============================================================
+# 人工复核裁定表（观察清单 175 条逐条终审）
+# 裁定日期: 2026-12-11
+# 口径: PuthsenTaylor/Mihomo-RuleSets MAINTENANCE.md 归属实证法
+#   - 按真实归属定方向（国内厂商直连、海外服务代理、追踪拦截）
+#   - 相似名/拼音不单独作证据；拿不准不收（宁可漏不可误杀）
+#   - 基准集已覆盖 / GEOSITE,GEOIP 兜底可直连的不再收（收之无益）
+#   - 破例收录一律在注释中登记理由
+# verdict 字段说明（按 target 分组）:
+#   Extra_Proxy / Extra_Direct / Extra_Reject = 裁定收录
+#   keep_out = 裁定维持不收（终审关闭，防回潮登记）
+# 本文件由 apply_rulings.py 消费，在 merge.py 之后执行。
+# ============================================================
+
+admit:
+  # ---------- 收录：海外服务 → 代理 ----------
+  Extra_Proxy:
+    - "DOMAIN-SUFFIX,1drv.com"                    # 微软 OneDrive
+    - "DOMAIN-SUFFIX,ai.microsoft.com"            # 微软 Copilot
+    - "DOMAIN-SUFFIX,designer.microsoft.com"      # 微软 Designer
+    - "DOMAIN-SUFFIX,3gppnetwork.org"             # 3GPP 标准组织（法国）
+    - "DOMAIN-SUFFIX,atlassian.com"               # Atlassian（澳）
+    - "DOMAIN-SUFFIX,auth0.com"                   # Auth0（美）
+    - "DOMAIN-SUFFIX,bitbucket.org"               # Bitbucket（美）
+    - "DOMAIN,browserleaks.com"                   # 浏览器泄露检测站（美）
+    - "DOMAIN,cdn.growthbook.io"                  # GrowthBook（美）
+    - "DOMAIN-SUFFIX,crunchyroll.com"             # Crunchyroll 流媒体（美）
+    - "DOMAIN,d3r7nsslvs6aaf.cloudfront.net"      # AWS CloudFront 分发（登记：单分发域名，非整段）
+    - "DOMAIN-SUFFIX,digitalocean.com"            # DigitalOcean（美）
+    - "DOMAIN,dns.cloudflare.com"                 # Cloudflare DNS（美）
+    - "DOMAIN-SUFFIX,discoveryplus.com"           # Discovery+ 流媒体（美）
+    - "DOMAIN-SUFFIX,edclub.com"                  # EdClub 教育（美）
+    - "DOMAIN-SUFFIX,typingclub.com"              # TypingClub 教育（美）
+    - "DOMAIN-SUFFIX,fedoraproject.org"           # Fedora 项目（美）
+    - "DOMAIN-SUFFIX,figma.com"                   # Figma（美）
+    - "DOMAIN-SUFFIX,fly.io"                      # Fly.io（美）
+    - "DOMAIN,formulae.brew.sh"                   # Homebrew 公式站（美）
+    - "DOMAIN-SUFFIX,hark.com"                    # Hark AI（美）
+    - "DOMAIN-SUFFIX,heroku.com"                  # Heroku（美）
+    - "DOMAIN-SUFFIX,identrust.com"               # IdenTrust CA（美）
+    - "DOMAIN-SUFFIX,intercom.io"                 # Intercom（美）
+    - "DOMAIN-SUFFIX,intercomcdn.com"             # Intercom CDN（美）
+    - "DOMAIN-SUFFIX,jsdelivr.net"                # jsDelivr CDN（美）
+    - "DOMAIN-SUFFIX,lingq.com"                   # LingQ 语言学习（加）
+    - "DOMAIN-SUFFIX,linux-mirrors.fnal.gov"      # Fermilab 镜像（美）
+    - "DOMAIN-SUFFIX,maven.apache.org"            # Apache Maven（美）
+    - "DOMAIN-SUFFIX,mytv.com.hk"                 # TVB myTV（香港，海外面代理）
+    - "DOMAIN-SUFFIX,mytvsuper.com"               # TVB myTV SUPER（香港）
+    - "DOMAIN-SUFFIX,netlify.com"                 # Netlify（美）
+    - "DOMAIN-SUFFIX,notion.so"                   # Notion（美）
+    - "DOMAIN-SUFFIX,paramountplus.com"           # Paramount+ 流媒体（美）
+    - "DOMAIN-SUFFIX,peacocktv.com"               # Peacock 流媒体（美）
+    - "DOMAIN-SUFFIX,postman.com"                 # Postman（美）
+    - "DOMAIN-SUFFIX,render.com"                  # Render（美）
+    - "DOMAIN-SUFFIX,runpod.io"                   # RunPod GPU 云（美）
+    - "DOMAIN-SUFFIX,sentry.io"                   # Sentry（美）
+    - "DOMAIN-SUFFIX,snapchat.com"                # Snapchat（美）
+    - "DOMAIN-SUFFIX,statsigapi.net"              # Statsig（美）
+    - "DOMAIN-SUFFIX,steamserver.net"             # Valve Steam（登记：归属 Valve 海外；原方向冲突，游戏加速需直连者可自行改）
+    - "DOMAIN-SUFFIX,tabbyml.com"                 # Tabby AI（美）
+    - "DOMAIN-SUFFIX,vercel.com"                  # Vercel（美）
+    - "DOMAIN-SUFFIX,vultr.com"                   # Vultr（美）
+    - "DOMAIN-SUFFIX,youglish.com"                # YouGlish 语言工具（美）
+    - "DOMAIN-KEYWORD,datadog"                    # Datadog 遥测（品牌词，登记：仅品牌词）
+    - "DOMAIN-KEYWORD,sci-hub"                    # Sci-Hub（品牌词）
+    - "PROCESS-NAME,app.phantom"                  # Phantom 钱包
+    - "PROCESS-NAME,io.metamask"                  # MetaMask
+    - "PROCESS-NAME,com.wallet.crypto.trustapp"   # Trust Wallet
+    - "PROCESS-NAME,com.ton_keeper"               # Tonkeeper
+    - "PROCESS-NAME,io.safepal.wallet"            # SafePal
+    - "PROCESS-NAME,vip.mytokenpocket"            # TokenPocket
+    - "PROCESS-NAME,im.token.app"                 # TokenPocket/Token
+    - "PROCESS-NAME,exodusmovement.exodus"        # Exodus
+    - "PROCESS-NAME,io.gramwallet.app"            # GramWallet
+    - "PROCESS-NAME,org.toshi"                    # Coinbase Wallet
+    - "PROCESS-NAME,com.coinbase.android"         # Coinbase（美）
+    - "PROCESS-NAME,com.kraken.invest.app"        # Kraken（美）
+    - "PROCESS-NAME,com.kubi.kucoin"              # KuCoin
+    - "PROCESS-NAME,com.mexcpro.client"           # MEXC
+    - "PROCESS-NAME,com.bitget.exchange"          # Bitget
+    - "PROCESS-NAME,com.bitkeep.wallet"           # BitKeep
+    - "PROCESS-NAME,pro.huobi"                    # 火币/HTX
+    - "PROCESS-NAME,com.paypal.android.p2pmobile" # PayPal（美）
+    - "PROCESS-NAME,com.facebook.aura"            # Meta（登记：归 Meta 集方向）
+    - "PROCESS-NAME,net.thunderbird.android"      # Thunderbird（美）
+    - "PROCESS-NAME,bf6.exe"                      # 战地6（EA，登记：游戏进程）
+    - "PROCESS-NAME,com.feifeiduck.capyplayer"    # Emby 第三方客户端（随 Emby 组代理）
+    - "PROCESS-NAME,com.hamhub.app"               # Emby 第三方客户端
+    - "PROCESS-NAME,com.hush.yamby"               # Emby 第三方客户端
+    - "PROCESS-NAME,com.mountains.hills"          # Emby 第三方客户端
+    - "PROCESS-NAME,hillslite.exe"                # Emby 第三方客户端
+    - "PROCESS-NAME,hillsplayer.exe"              # Emby 第三方客户端
+    - "PROCESS-NAME,com.railux.mobile"            # Emby 第三方客户端
+    - "PROCESS-NAME,com.yumilo.player"            # Emby 第三方客户端
+    - "PROCESS-NAME,com.hark.android"             # Hark 应用（随 hark.com）
+  # ---------- 收录：国内归属 → 直连 ----------
+  Extra_Direct:
+    - "DOMAIN,bsub.douyincdns.com"                # 字节跳动 CDN
+    - "DOMAIN-SUFFIX,appinn.com"                  # 小众软件（国内）
+    - "DOMAIN-SUFFIX,baomitu.com"                 # 360 静态资源库（国内）
+    - "DOMAIN-SUFFIX,bootcss.com"                 # Bootstrap 中文网（国内）
+    - "DOMAIN-SUFFIX,bytedscript.com"             # 字节跳动（国内）
+    - "DOMAIN-SUFFIX,chiphell.com"                # Chiphell 论坛（国内）
+    - "DOMAIN-SUFFIX,halo.run"                    # Halo 博客系统（国产开源）
+    - "DOMAIN-SUFFIX,immersivetranslate.com"      # 沉浸式翻译（国产）
+    - "DOMAIN-SUFFIX,jpush.cn"                    # 极光推送（国内）
+    - "DOMAIN-SUFFIX,jpush.io"                    # 极光推送海外面（随伞直连，登记）
+    - "DOMAIN-SUFFIX,lancache.steamcontent.com"   # LANCache 本地部署惯例（登记：局域网缓存场景）
+    - "DOMAIN-SUFFIX,staticfile.org"              # Staticfile CDN（国内）
+    - "DOMAIN-SUFFIX,upaiyun.com"                 # 又拍云（国内）
+    - "DOMAIN-SUFFIX,hk.tv.global.mi.com"        # 小米（登记：由 DOMAIN-KEYWORD 改形收录为后缀）
+    - "IP-CIDR,223.5.5.5/32"                      # 阿里公共 DNS（实证明确）
+    - "IP-CIDR,223.6.6.6/32"                      # 阿里公共 DNS（实证明确）
+    - "PROCESS-NAME,thunder.exe"                  # 迅雷（国内）
+    - "PROCESS-NAME,qbittorrent.exe"              # 下载工具直连惯例（登记：BT 直连口径）
+    - "PROCESS-NAME,utorrent.exe"                 # 同上
+    - "PROCESS-NAME,bitcomet.exe"                 # 同上
+    - "PROCESS-NAME,transmission-qt.exe"          # 同上
+    - "PROCESS-NAME,aria2c.exe"                   # 同上
+    - "PROCESS-NAME,com.bybit.app"                # Bybit（登记：与基准集交易所专套口径一致）
+  # ---------- 收录：广告/追踪 → 拦截 ----------
+  Extra_Reject:
+    - "DOMAIN,abyss.cyapi.cn"                     # 巨量/字节广告 SDK API（按源投票 REJECT）
+    - "DOMAIN,ad.cyapi.cn"                        # 同上
+    - "DOMAIN,gather.colorfulclouds.net"          # 彩云遥测端点（按源投票 REJECT）
+    - "DOMAIN,t-ring-fdv2.msedge.net"             # 微软 Edge 遥测（按源投票 REJECT）
+    - "DOMAIN,app.adjust.com"                     # Adjust 广告归因（登记：追踪拦截破例）
+    - "DOMAIN,app.appsflyer.com"                  # AppsFlyer 广告归因（登记：同上）
+
+# ---------- 终审维持不收（防回潮登记）----------
+keep_out:
+  # 代理软件/面板禁收（原判维持）
+  - "DOMAIN,clash.razord.top"          # 代理软件禁收
+  - "DOMAIN-SUFFIX,tailscale.com"      # 代理软件禁收
+  - "DOMAIN-SUFFIX,tailscale.io"       # 代理软件禁收
+  - "DOMAIN,yacd.haishan.me"           # YACD 面板，禁收同理延伸
+  - "PROCESS-NAME,tor.exe"             # 代理软件进程，禁收延伸
+  # 误杀闸 20 条（原判维持：关键词/平台整段/TLD 过宽）
+  - "DOMAIN-KEYWORD,apple.com.edgekey.net"
+  - "DOMAIN-KEYWORD,chatgpt"
+  - "DOMAIN-KEYWORD,copilot"
+  - "DOMAIN-KEYWORD,google"
+  - "DOMAIN-KEYWORD,openai"
+  - "DOMAIN-KEYWORD,tiktok"
+  - "DOMAIN-KEYWORD,tiktokcdn"
+  - "DOMAIN-KEYWORD,tiktokv"
+  - "DOMAIN-SUFFIX,edgekey.net"
+  - "DOMAIN-SUFFIX,netlify.app"
+  - "DOMAIN-SUFFIX,pages.dev"
+  - "DOMAIN-SUFFIX,vercel.app"
+  - "DOMAIN-SUFFIX,workers.dev"
+  - "DOMAIN-SUFFIX,cn"
+  - "DOMAIN-SUFFIX,edu"
+  - "DOMAIN-SUFFIX,gov"
+  - "DOMAIN-SUFFIX,local"
+  - "DOMAIN-SUFFIX,mil"
+  - "DOMAIN-SUFFIX,smtp"
+  - "DOMAIN-SUFFIX,us"
+  # 关键词过宽/冗余
+  - "DOMAIN-KEYWORD,aria2"             # 泛词，误捞风险
+  - "DOMAIN-KEYWORD,ikuuu"             # 机场服务，禁收
+  - "DOMAIN-KEYWORD,sift"              # 过宽（误捞 drift 等）
+  - "DOMAIN-KEYWORD,speedtest"         # 国内外测速站混杂，过宽
+  - "DOMAIN-KEYWORD,typingclub"        # 冗余（已收 typingclub.com）
+  - "DOMAIN-KEYWORD,hk.tv.global.mi.com"  # 已改形收录为 DOMAIN-SUFFIX
+  # .cn / 微软国内面：GEOSITE,GEOIP 直连兜底已覆盖，收之无益
+  - "DOMAIN-SUFFIX,ac.cn"
+  - "DOMAIN,fsend.cn"
+  - "DOMAIN-SUFFIX,live.cn"
+  - "DOMAIN-SUFFIX,microsoft.cn"
+  - "DOMAIN-SUFFIX,xdf.cn"
+  - "DOMAIN-SUFFIX,mp.microsoft.com"
+  - "DOMAIN-SUFFIX,storeedge.microsoft.com"
+  # 归属未实证（相似名/拼音不作证据，拿不准不收）
+  - "DOMAIN,easytomessage.com"
+  - "DOMAIN,gfwsb.yiku.xyz"
+  - "DOMAIN,lumina.lumina00001.com"
+  - "DOMAIN,node.hatch.one"
+  - "DOMAIN-SUFFIX,air-outer.com"
+  - "DOMAIN-SUFFIX,hybgzs.com"
+  - "DOMAIN-SUFFIX,julebu.co"
+  - "DOMAIN-SUFFIX,linux.do"
+  - "DOMAIN-SUFFIX,school-wx.qshnhealth.com"
+  - "DOMAIN-SUFFIX,synergypeak.org"
+  - "DOMAIN-SUFFIX,xindazhilian.com"
+  - "DOMAIN-SUFFIX,zzzcoding.org"
+  - "DOMAIN-SUFFIX,youpin898.com"
+  - "DOMAIN-SUFFIX,youpinimg.com"
+  - "DOMAIN-SUFFIX,pickle.com"
+  - "DOMAIN-SUFFIX,wabi.ai"
+  - "DOMAIN-SUFFIX,ctaiot.com"         # 实证核查：天翼物联官方域名为 ctwing.cn，本条未证实
+  - "DOMAIN-SUFFIX,2022822.xyz"
+  - "DOMAIN-SUFFIX,404-found.uk"
+  - "DOMAIN,stream-1.jiedaibao.gs"     # 相似名不作证据
+  - "PROCESS-NAME,co.mona.android"
+  - "PROCESS-NAME,ai.wabi.android.app"
+  - "PROCESS-NAME,com.pickle.client"
+  # 订阅/加速站/反代：代理工具周边禁收
+  - "DOMAIN,gh-proxy.com"
+  - "DOMAIN,sub.rinkitotokiku.online"
+  # 单点 IP / 未核宣告（BGP 宣告未过核查，时效脆）
+  - "IP-CIDR,154.219.102.206/32"
+  - "IP-CIDR,43.133.196.53/32"
+  - "IP-CIDR,160.79.104.0/21"
+  - "IP-CIDR,178.175.128.0/21"
+  - "IP-CIDR6,2607:6bc0::/48"
+  # 系统进程，进程规则误伤面大
+  - "PROCESS-NAME,svchost.exe"

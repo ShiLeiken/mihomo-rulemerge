@@ -1,8 +1,8 @@
-name: daily-rule-merge
+name: Daily merge
 
 on:
   schedule:
-    - cron: "0 1 * * *"   # 每天 09:00 CST（UTC 01:00）
+    - cron: "0 1 * * *"   # 每天 09:00 CST
   workflow_dispatch:
 
 permissions:
@@ -13,15 +13,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: pip install pyyaml
-      - run: python merge.py
-      - name: Commit merged outputs
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pyyaml requests
+
+      - name: Run merge pipeline
+        run: python merge.py
+
+      - name: Apply manual rulings
+        run: python apply_rulings.py
+
+      - name: Commit results
         run: |
-          git config user.name "rule-merge-bot"
-          git config user.email "rule-merge-bot@users.noreply.github.com"
-          git add merged/
-          git diff --cached --quiet || git commit -m "daily merge $(date -u +%F)"
-          git push
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add merged/ sources/ || true
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: daily merge $(date -u +%F)"
+            git push
+          fi
