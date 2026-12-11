@@ -43,8 +43,8 @@
 | HenryChiao | 7 |
 | Lanlan13-14 | 6 |
 | liuran001 | 5 |
-| lvbibir | 4 |
 | Ayanami0-configs | 4 |
+| lvbibir | 4 |
 
 ## MAINTENANCE.md 方法落实对照
 
