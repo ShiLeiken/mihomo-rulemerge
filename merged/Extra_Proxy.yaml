@@ -1,6 +1,9 @@
 payload:
+- 'DOMAIN,anthropic-com.ghost.io'
+- 'DOMAIN,anthropic.com.cdn.cloudflare.net'
 - 'DOMAIN,browser-intake-us5-datadoghq.com'
 - 'DOMAIN,cdn.usefathom.com'
+- 'DOMAIN-SUFFIX,auth0.com'
 - 'DOMAIN-SUFFIX,intercom.io'
 - 'DOMAIN-SUFFIX,intercomcdn.com'
 - 'DOMAIN-SUFFIX,onedrive.live.com'
@@ -9,7 +12,6 @@ payload:
 - 'DOMAIN-SUFFIX,designer.microsoft.com'
 - 'DOMAIN-SUFFIX,3gppnetwork.org'
 - 'DOMAIN-SUFFIX,atlassian.com'
-- 'DOMAIN-SUFFIX,auth0.com'
 - 'DOMAIN-SUFFIX,bitbucket.org'
 - 'DOMAIN,browserleaks.com'
 - 'DOMAIN,cdn.growthbook.io'

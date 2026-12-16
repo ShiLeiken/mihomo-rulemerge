@@ -1,4 +1,5 @@
 type,value,reason,authors,configs,policies
+DOMAIN,cdn.openaimerge.com,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,GPT
 DOMAIN,cdn.workos.com,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,GPT
 DOMAIN,challenges.cloudflare.com,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,GPT
 DOMAIN,ct.sendgrid.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,GPT
@@ -8,7 +9,12 @@ DOMAIN,js.stripe.com,单源待复核：仅一位作者收录，缺交叉证据,F
 DOMAIN,rum.browser-intake-datadoghq.com,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,GPT
 DOMAIN,setup.workos.com,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,GPT
 DOMAIN,workos.imgix.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,GPT
+DOMAIN-SUFFIX,aliyuncs.com,单源待复核：仅一位作者收录，缺交叉证据,Sgraqwq,Sgraqwq/Proxy-override.yaml,DIRECT
+DOMAIN-SUFFIX,claudeusercontent.com.cdn.cloudflare.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Claude
+DOMAIN-SUFFIX,github.io,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Github
+DOMAIN-SUFFIX,instagram.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Instagram
 DOMAIN-SUFFIX,jtvnw.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Twitch
+DOMAIN-SUFFIX,myqcloud.com,单源待复核：仅一位作者收录，缺交叉证据,Sgraqwq,Sgraqwq/Proxy-override.yaml,DIRECT
 DOMAIN-SUFFIX,ookla.com,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Speedtest
 DOMAIN-SUFFIX,ookla.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Speedtest
 DOMAIN-SUFFIX,ooklaserver.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Speedtest
@@ -19,5 +25,8 @@ DOMAIN-SUFFIX,ttvnw.net,单源待复核：仅一位作者收录，缺交叉证�
 DOMAIN-SUFFIX,twitch.tv,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Twitch
 DOMAIN-SUFFIX,twitchcdn.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Twitch
 DOMAIN-SUFFIX,twitchsvc.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Twitch
+PROCESS-NAME,com.attempt.afusekt,单源待复核：仅一位作者收录，缺交叉证据,XVSVTSAMA,XVSVTSAMA/mihomo.yaml,🎬 Emby
+PROCESS-NAME,com.oumi.utility.media.hub,单源待复核：仅一位作者收录，缺交叉证据,XVSVTSAMA,XVSVTSAMA/mihomo.yaml,🎬 Emby
+DOMAIN-SUFFIX,ts.net,方向冲突：多来源指向不一致,Pililink;Sgraqwq;wanswu,Pililink/2-subscription-clash-rule-set.yaml;Pililink/3-subscription-clash-rule-set.yaml;Pililink/base-clash-ruleset.yaml;Sgraqwq/Proxy-override.yaml;wanswu/config.yaml,DIRECT;Tailscale;🏠 家庭网络;🏠 家庭网络;🏠 家庭网络
 DOMAIN-KEYWORD,grok,误杀闸：关键词命中基准直连集域名，会误捞国内站,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Grok
 DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net,误杀闸：多租户公共托管平台整段,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Spotify
