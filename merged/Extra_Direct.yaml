@@ -1,5 +1,4 @@
 payload:
-- 'DOMAIN-SUFFIX,download.nvidia.com'
 - 'DOMAIN,bsub.douyincdns.com'
 - 'DOMAIN-SUFFIX,appinn.com'
 - 'DOMAIN-SUFFIX,baomitu.com'

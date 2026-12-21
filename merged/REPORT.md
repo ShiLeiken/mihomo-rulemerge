@@ -1,7 +1,7 @@
 # 规则整合报告
 
-- 运行日期：2026-12-20
-- 来源一 HenryChiao/MIHOMO_YAMLS · General_Config：解析 88 份配置（其中 5 份 YAML 有瑕疵、走文本兜底提取），提取内联规则 711 条，覆盖作者 19 位；另有外部 RULE-SET 引用 3756 条（不展开）
+- 运行日期：2026-12-21
+- 来源一 HenryChiao/MIHOMO_YAMLS · General_Config：解析 88 份配置（其中 5 份 YAML 有瑕疵、走文本兜底提取），提取内联规则 705 条，覆盖作者 19 位；另有外部 RULE-SET 引用 3756 条（不展开）
 - 来源二 PuthsenTaylor/Mihomo-RuleSets：52 份 classical 规则集，作为归属/方向基准与去重基准（其规则由内核 interval 每日自动拉取）
 - 下载任务 142 个，失败 0 个
 
@@ -14,8 +14,8 @@
 | 误杀闸 | 19 |
 | 类型/格式 | 0 |
 | 基准集已覆盖 | 242 |
-| 自身冗余遮蔽 | 8 |
-| 单源待复核 | 176 |
+| 自身冗余遮蔽 | 7 |
+| 单源待复核 | 175 |
 | 方向冲突 | 3 |
 | 方向无法判定 | 1 |
 
@@ -23,8 +23,8 @@
 
 - Extra_Reject.yaml：0 条（REJECT）
 - Extra_Proxy.yaml：8 条（代理侧）
-- Extra_Direct.yaml：1 条（直连侧）
-- Observe.csv 观察清单：202 条（单源/冲突/误杀风险/防回潮，逐条带原因）
+- Extra_Direct.yaml：0 条（直连侧）
+- Observe.csv 观察清单：201 条（单源/冲突/误杀风险/防回潮，逐条带原因）
 
 ## 提取规则数 TOP 作者
 
@@ -37,11 +37,11 @@
 | Pililink | 30 |
 | loneshu7 | 25 |
 | Mitchell | 23 |
-| AIsouler | 12 |
 | wanswu | 10 |
 | zuluion | 8 |
 | HenryChiao | 7 |
 | Lanlan13-14 | 6 |
+| AIsouler | 6 |
 | liuran001 | 5 |
 | Ayanami0-configs | 4 |
 | lvbibir | 4 |
