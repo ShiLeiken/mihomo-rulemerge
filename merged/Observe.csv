@@ -28,6 +28,6 @@ DOMAIN-SUFFIX,twitchcdn.net,单源待复核：仅一位作者收录，缺交叉�
 DOMAIN-SUFFIX,twitchsvc.net,单源待复核：仅一位作者收录，缺交叉证据,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Twitch
 PROCESS-NAME,com.attempt.afusekt,单源待复核：仅一位作者收录，缺交叉证据,XVSVTSAMA,XVSVTSAMA/mihomo.yaml,🎬 Emby
 PROCESS-NAME,com.oumi.utility.media.hub,单源待复核：仅一位作者收录，缺交叉证据,XVSVTSAMA,XVSVTSAMA/mihomo.yaml,🎬 Emby
-DOMAIN-SUFFIX,ts.net,方向冲突：多来源指向不一致,Pililink;Sgraqwq;wanswu,Pililink/2-subscription-clash-rule-set.yaml;Pililink/3-subscription-clash-rule-set.yaml;Pililink/base-clash-ruleset.yaml;Sgraqwq/Proxy-override.yaml;wanswu/config.yaml,DIRECT;🏠 家庭网络;🏠 家庭网络;🏠 家庭网络;Tailscale
+DOMAIN-SUFFIX,ts.net,方向冲突：多来源指向不一致,Pililink;Sgraqwq;wanswu,Pililink/2-subscription-clash-rule-set.yaml;Pililink/3-subscription-clash-rule-set.yaml;Pililink/base-clash-ruleset.yaml;Sgraqwq/Proxy-override.yaml;wanswu/config.yaml,Tailscale;🏠 家庭网络;🏠 家庭网络;🏠 家庭网络;DIRECT
 DOMAIN-KEYWORD,grok,误杀闸：关键词命中基准直连集域名，会误捞国内站,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Grok
 DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net,误杀闸：多租户公共托管平台整段,From_clash_by_hako,From_clash_by_hako/service-single-provider.yaml,Spotify
